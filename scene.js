@@ -1,4 +1,4 @@
-import * as T from '/three.module.js'
+import * as T from 'https://unpkg.com/three@0.180.0/build/three.module.js'
 const canvas=document.querySelector('canvas'),renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true}),scene=new T.Scene(),camera=new T.PerspectiveCamera(34,1,.1,70)
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.7))
 const hero=new T.Group(),mint='#ff611b',ink='#141a29',skin='#ae6242',hair='#10101a'
