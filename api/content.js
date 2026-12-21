@@ -49,7 +49,7 @@ export default async function handler(request, response) {
       method:'POST', headers:{...headers, Prefer:'resolution=merge-duplicates,return=minimal'},
       body:JSON.stringify({id:1,content:body}),
     })
-    if (!upsert.ok) return response.status(502).json({error:'Supabase write failed'})
+    if (!upsert.ok) return response.status(502).json({error:'Supabase write failed', details:await upsert.text()})
     return response.status(200).json(body)
   } catch { return response.status(500).json({error:'Content service unavailable'}) }
 }
