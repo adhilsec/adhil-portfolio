@@ -63,7 +63,7 @@ document.getElementById('art').append(photo)
 </script>
 <main id=pages></main>
 <script type=module>
-const d=await fetch('/content').then(r=>r.json())
+const d=await fetch('/api/content').then(r=>r.json())
 document.title=d.Name+' — Portfolio'
 brand.textContent=titleName.textContent=d.Name
 role.textContent=d.Role;intro.textContent=d.Intro;statusLine.textContent='●  '+d.Availability

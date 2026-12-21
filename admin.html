@@ -3,7 +3,7 @@
 <header><input type=password id=secret placeholder="Publishing key" aria-label="Publishing key"><button id=save>Publish</button><a href="/" target=_blank>View site ↗</a><strong id=msg></strong></header>
 <div id=fields></div></main>
 <script type=module>
-const d=await fetch('/content').then(r=>r.json())
+const d=await fetch('/api/content').then(r=>r.json())
 function draw(){
 fields.replaceChildren()
 for(const [k,v] of Object.entries(d)){
@@ -21,5 +21,5 @@ add('button','Remove',()=>{if(confirm('Remove this entry from the draft?')){v.sp
 }
 }}
 draw()
-save.onclick=async()=>{msg.textContent='Saving…';try{const r=await fetch('/content',{method:'PUT',headers:{Authorization:'Bearer '+secret.value.trim()},body:JSON.stringify(d)});msg.textContent=r.ok?'Published ✓':r.status===403?'Check your key':'Save failed'}catch{msg.textContent='Server offline'}}
+save.onclick=async()=>{msg.textContent='Saving…';try{const r=await fetch('/api/content',{method:'PUT',headers:{Authorization:'Bearer '+secret.value.trim(),'Content-Type':'application/json'},body:JSON.stringify(d)});msg.textContent=r.ok?'Published ✓':r.status===403?'Check your key':'Save failed'}catch{msg.textContent='Server offline'}}
 </script>

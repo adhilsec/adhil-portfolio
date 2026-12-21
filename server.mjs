@@ -9,7 +9,7 @@ let data=JSON.parse(readFileSync(existsSync(dataFile)?dataFile:'initial.json'))
 const files={'/':'index.html','/admin':'admin.html','/scene.js':'scene.js','/style.css':'style.css'}
 for(const f of ['three.module.js','three.core.js']) files['/'+f]='node_modules/three/build/'+f
 http.createServer(async(req,res)=>{
- const path=req.url
+ const path=req.url === '/api/content' ? '/content' : req.url
  res.setHeader('Cache-Control','no-store')
  res.setHeader('X-Frame-Options','DENY')
  res.setHeader('X-Content-Type-Options','nosniff')
