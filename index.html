@@ -1,0 +1,92 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Adhil A — Portfolio</title><link rel=stylesheet href=/style.css>
+<body class="public">
+<div id="boot"><b>◈</b><span>INITIALIZING PORTFOLIO</span><i></i><button onclick="this.parentNode.remove()">Skip intro ↗</button></div>
+<div id="meter"></div><header><a href=# class=logo>◈ <span id=brand></span></a><nav><a href=#About>About</a><a href=#Projects>Work</a><a href=#Achievements>Wins</a><a href=#Experience>Journey</a><a href=#Skills>Skills</a></nav><a href=#Contact>Contact ↗</a></header>
+<div class=hero><div id=art><canvas></canvas></div><div class=copy><small id=statusLine></small><h1 id=titleName></h1><strong id=role></strong><p id=intro></p><a class=cta href=#Projects>Selected work ↘</a></div><aside>01 ───── 07 &nbsp; / &nbsp; SCROLL TO EXPLORE</aside></div>
+<script>
+const photo=new Image()
+photo.alt='Adhil A in a black hoodie'
+photo.src='/portrait.png'
+document.getElementById('art').append(photo)
+</script>
+<canvas id="atmosphere" aria-hidden="true"></canvas>
+<script>
+(()=>{
+ const bg=document.getElementById('atmosphere'),ctx=bg.getContext('2d')
+ const motion=matchMedia('(prefers-reduced-motion: reduce)')
+ const sparks=Array.from({length:155},()=>[Math.random(),Math.random(),Math.random()])
+ let w,h,x=.68,y=.47,tx=x,ty=y,last=-100
+ function resize(){
+   w=innerWidth;h=innerHeight
+   bg.width=w;bg.height=h
+   paint(0)
+ }
+ function paint(t){
+   const scroll=motion.matches?0:scrollY/h
+   x+=(tx-x)*.045;y+=(ty-y)*.045
+   ctx.fillStyle='#090708';ctx.fillRect(0,0,w,h)
+   function glow(a,b,r,color){
+     const g=ctx.createRadialGradient(a*w,b*h,0,a*w,b*h,r*w)
+     g.addColorStop(0,color);g.addColorStop(1,'transparent')
+     ctx.fillStyle=g;ctx.fillRect(0,0,w,h)
+   }
+   glow(.12+.18*Math.sin(t*.38+scroll),.24+.18*Math.cos(t*.41),.52,'#7023128a')
+   glow(.78+.15*Math.cos(t*.32),.62+.23*Math.sin(t*.47+scroll),.54,'#bc370b75')
+   glow(x,y,.32,'#ff68272b')
+   const horizon=h*.69,vanish=w*(.55+.12*(x-.5)+.04*Math.sin(t*.36))
+   const fade=ctx.createLinearGradient(0,horizon,0,h)
+   fade.addColorStop(0,'transparent');fade.addColorStop(.6,'#ff67364d');fade.addColorStop(1,'#ff673618')
+   ctx.strokeStyle=fade;ctx.beginPath()
+   for(let i=-26;i<=26;i++){ctx.moveTo(vanish,horizon);ctx.lineTo(vanish+i*Math.max(60,w/20),h)}
+   for(let i=0;i<17;i++){
+     const z=((i+t*.85+scroll*4)%17)/17
+     const row=horizon+(h-horizon)*z*z
+     ctx.moveTo(0,row);ctx.lineTo(w,row)
+   }
+   ctx.stroke()
+   ctx.globalCompositeOperation='lighter'
+   for(const [a,b,d] of sparks){
+     const u=a*w+Math.sin(t*.62+a*60)*22+(x-.5)*d*46
+     const v=h*(1-((b+t*(.012+d*.045)+scroll*d*.09)%1))
+     ctx.fillStyle='rgba(255,110,45,'+(.28+.23*Math.sin(t*2+a*88)+d*.3)+')'
+     ctx.fillRect(u,v,.65+d*1.5,1+d*d*3)
+   }
+   ctx.globalCompositeOperation='source-over'
+ }
+ function frame(ms){
+   if(!motion.matches&&ms-last>32){last=ms;paint(ms/1000)}
+   requestAnimationFrame(frame)
+ }
+ addEventListener('pointermove',e=>{tx=e.clientX/w;ty=e.clientY/h})
+ addEventListener('resize',resize);resize();requestAnimationFrame(frame)
+})()
+</script>
+<main id=pages></main>
+<script type=module>
+const d=await fetch('/content').then(r=>r.json())
+document.title=d.Name+' — Portfolio'
+brand.textContent=titleName.textContent=d.Name
+role.textContent=d.Role;intro.textContent=d.Intro;statusLine.textContent='●  '+d.Availability
+function put(parent,tag,value){const e=document.createElement(tag);parent.append(e);e.textContent=value;return e}
+for(const [i,k] of ['About','Projects','Achievements','Experience','Skills','Contact'].entries()){
+ const s=put(pages,'section','');s.id=k
+ put(s,'small','0'+(i+1)+' / '+k.toUpperCase())
+ put(s,'h2',k==='Contact'?d.Contact:k==='About'?d.About:k)
+ const grid=put(s,'div','');grid.className='grid'
+ for(const [title,desc,url] of k==='About'?[]:k==='Contact'?d.Links:d[k]){
+ const c=put(grid,'article','');put(c,'h3',title);put(c,'p',desc)
+ if(/^https:\/\//i.test(url)){const a=put(c,'a','Open ↗');a.href=url;a.rel='noreferrer'}
+ }
+}
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('visible',e.isIntersecting)),{rootMargin:'80px'})
+document.querySelectorAll('section,article').forEach(el=>observer.observe(el))
+function move(){
+ const progress=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)
+ meter.style.transform='scaleX('+progress+')'
+ const t=Math.min(scrollY/innerHeight,1)
+ art.style.setProperty('--travel',t)
+ document.querySelector('.copy').style.transform='translateY('+t*130+'px)'
+}
+addEventListener('scroll',move,{passive:true});move()
+import('/scene.js').catch(()=>art.textContent='◈')
+</script>

@@ -1,0 +1,103 @@
+{
+  "Name": "Adhil A",
+  "Role": "Cybersecurity researcher & Python developer",
+  "Intro": "I build tools that help developers understand what ships inside their software.",
+  "Availability": "Open to opportunities",
+  "About": "I’m a BCA graduate from the University of Kerala and a member of the R&D team at Offenso Hackers Academy. I work on Python tools, API security and capture-the-flag challenges.",
+  "Projects": [
+    [
+      "NEXUS",
+      "A local-first scanner that reviews Python dependencies without running package code. Built with FastAPI, SQLite and React. Verified locally with 124 tests and 20 subtests.",
+      "https://github.com/adhilsec/nexus-python-supply-chain-scanner"
+    ],
+    [
+      "Operation Black Tide",
+      "A multi-stage capture-the-flag challenge built around log analysis and evidence verification.",
+      ""
+    ],
+    [
+      "Smart Attendance",
+      "A college portal with role-based access, camera-assisted attendance and SQL records.",
+      ""
+    ],
+    [
+      "Assignment Tracker",
+      "Separate faculty and student dashboards for submissions, deadlines and file uploads.",
+      ""
+    ]
+  ],
+  "Achievements": [
+    [
+      "3rd place · Carnival CTF",
+      "Offenso Hackers Academy & ARC Community, Kochi · 2026",
+      ""
+    ],
+    [
+      "Finalist · SPECTRONA",
+      "NFSU Guwahati · 2026",
+      ""
+    ],
+    [
+      "CREST CTF 2.0",
+      "Participation certificate · CTF7 · 2026",
+      ""
+    ]
+  ],
+  "Experience": [
+    [
+      "Research & Development",
+      "Offenso Hackers Academy · Oct 2026 – Present. Selected after presenting on API testing. I help design and test security labs.",
+      ""
+    ],
+    [
+      "Cybersecurity training",
+      "Offenso Hackers Academy · 2026 – Present. Networking, web security and system administration.",
+      ""
+    ],
+    [
+      "Python & AI training",
+      "Srishti Campus, Technopark · 2026",
+      ""
+    ],
+    [
+      "Bachelor of Computer Applications",
+      "University Institute of Technology, Kottarakkara · University of Kerala · 2023–2026",
+      ""
+    ]
+  ],
+  "Skills": [
+    [
+      "Application security",
+      "API testing, OWASP concepts, PortSwigger labs",
+      ""
+    ],
+    [
+      "Systems & networks",
+      "Linux, Windows Server, TCP/IP, DNS, Wireshark",
+      ""
+    ],
+    [
+      "Development",
+      "Python, JavaScript, HTML, CSS, MySQL, Git, pytest",
+      ""
+    ],
+    [
+      "Supply chain",
+      "CycloneDX, SPDX, SARIF, OpenVEX",
+      ""
+    ]
+  ],
+  "Contact": "Let’s build something together.",
+  "Links": [
+    [
+      "GitHub",
+      "@adhilsec",
+      "https://github.com/adhilsec"
+    ],
+    [
+      "LinkedIn",
+      "Adhil A",
+      "https://www.linkedin.com/in/adhil-asseem"
+    ]
+  ]
+}

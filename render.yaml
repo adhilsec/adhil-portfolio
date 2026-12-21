@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: adhil-portfolio
+    runtime: node
+    plan: starter
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: ADMIN_KEY
+        generateValue: true
+      - key: DATA_FILE
+        value: /var/data/published.json
+    disk:
+      name: portfolio-data
+      mountPath: /var/data
+      sizeGB: 1
