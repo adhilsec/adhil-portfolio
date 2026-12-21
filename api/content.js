@@ -17,10 +17,14 @@ function validShape(value) {
 }
 
 async function readContent() {
-  const response = await fetch(process.env.SUPABASE_URL + '/rest/v1/portfolio_content?id=eq.1&select=content', {headers})
-  if (!response.ok) throw new Error('Supabase read failed')
-  const rows = await response.json()
-  return rows[0]?.content ?? initial
+  try {
+    const response = await fetch(process.env.SUPABASE_URL + '/rest/v1/portfolio_content?id=eq.1&select=content', {headers})
+    if (!response.ok) return initial
+    const rows = await response.json()
+    return rows[0]?.content ?? initial
+  } catch {
+    return initial
+  }
 }
 
 export default async function handler(request, response) {
