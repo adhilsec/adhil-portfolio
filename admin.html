@@ -1,25 +1,8 @@
-<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Portfolio editor</title><link rel=stylesheet href=/style.css>
-<main><h1>Portfolio editor</h1><p>Use the private key from your server window to publish. Changes here stay in draft until published.</p>
-<header><input type=password id=secret placeholder="Publishing key" aria-label="Publishing key"><button id=save>Publish</button><a href="/" target=_blank>View site ↗</a><strong id=msg></strong></header>
-<div id=fields></div></main>
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Portfolio admin</title><link rel=stylesheet href=/style.css>
+<main><h1>Portfolio admin</h1><section id=login><p>Sign in to manage published portfolio content.</p><input id=user placeholder="Username" autocomplete=username><input id=pass type=password placeholder="Password" autocomplete=current-password><button id=loginBtn>Sign in</button><strong id=loginMsg></strong></section><section id=editor hidden><p>Changes are saved when published.</p><header><button id=save>Publish</button><a href="/" target=_blank>View site ↗</a><strong id=msg></strong></header><div id=fields></div></section></main>
 <script type=module>
-const d=await fetch('/api/content').then(r=>r.json())
-function draw(){
-fields.replaceChildren()
-for(const [k,v] of Object.entries(d)){
-const box=document.createElement('article')
-fields.append(box)
-const add=(tag,label,fn)=>{let el=document.createElement(tag);el.textContent=label;box.append(el);if(fn)el.onclick=fn;return el}
-add('h2',k)
-function field(obj,key,label){let e=add('textarea',obj[key]);e.placeholder=label;e.setAttribute('aria-label',label);e.oninput=()=>{obj[key]=e.value;msg.textContent='Draft'}}
-if(typeof v==='string')field(d,k,k)
-else{
-add('button','+ Add entry',()=>{v.unshift(['','','']);draw()})
-v.forEach((row,i)=>{add('h3','Entry '+(i+1));['Title','Description','Optional HTTPS link'].forEach((l,j)=>field(row,j,l))
-if(i)add('button','Move up',()=>{v.splice(i-1,0,...v.splice(i,1));draw()})
-add('button','Remove',()=>{if(confirm('Remove this entry from the draft?')){v.splice(i,1);draw()}})})
-}
-}}
-draw()
-save.onclick=async()=>{msg.textContent='Saving…';try{const r=await fetch('/api/content',{method:'PUT',headers:{Authorization:'Bearer '+secret.value.trim(),'Content-Type':'application/json'},body:JSON.stringify(d)});msg.textContent=r.ok?'Published ✓':r.status===403?'Check your key':'Save failed'}catch{msg.textContent='Server offline'}}
+let credentials='';const d={};
+const login=()=>{credentials=btoa(`${user.value}:${pass.value}`);loginMsg.textContent='Signing in…';fetch('/api/content',{headers:{Authorization:`Basic ${credentials}`}}).then(r=>{if(!r.ok)throw Error();login.hidden=true;editor.hidden=false;return r.json()}).then(value=>{Object.assign(d,value);draw()}).catch(()=>{credentials='';loginMsg.textContent='Invalid username or password'})};loginBtn.onclick=login;pass.onkeydown=e=>{if(e.key==='Enter')login()};
+function draw(){fields.replaceChildren();for(const[k,v]of Object.entries(d)){const box=document.createElement('article');fields.append(box);const add=(tag,label,fn)=>{let el=document.createElement(tag);el.textContent=label;box.append(el);if(fn)el.onclick=fn;return el};add('h2',k);function field(obj,key,label){let e=add('textarea',obj[key]);e.placeholder=label;e.setAttribute('aria-label',label);e.oninput=()=>{obj[key]=e.value;msg.textContent='Draft'}}if(typeof v==='string')field(d,k,k);else{add('button','+ Add entry',()=>{v.unshift(['','','']);draw()});v.forEach((row,i)=>{add('h3','Entry '+(i+1));['Title','Description','Optional HTTPS link'].forEach((l,j)=>field(row,j,l));if(i)add('button','Move up',()=>{v.splice(i-1,0,...v.splice(i,1));draw()});add('button','Remove',()=>{if(confirm('Remove this entry from the draft?')){v.splice(i,1);draw()}})})}}}
+save.onclick=async()=>{msg.textContent='Saving…';try{const r=await fetch('/api/content',{method:'PUT',headers:{Authorization:`Basic ${credentials}`,'Content-Type':'application/json'},body:JSON.stringify(d)});msg.textContent=r.ok?'Published ✓':r.status===403?'Session rejected':'Save failed'}catch{msg.textContent='Server offline'}}
 </script>

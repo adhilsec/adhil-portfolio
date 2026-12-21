@@ -27,9 +27,18 @@ export default async function handler(request, response) {
   response.setHeader('Cache-Control', 'no-store')
   if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) return response.status(500).json({error:'Supabase environment variables are missing'})
   try {
-    if (request.method === 'GET') return response.status(200).json(await readContent())
+    if (request.method === 'GET') {
+      if (request.headers.authorization?.startsWith('Basic ')) {
+        const decoded = Buffer.from(request.headers.authorization.slice(6), 'base64').toString()
+        const separator = decoded.indexOf(':')
+        if (separator < 0 || decoded.slice(0, separator) !== process.env.ADMIN_USER || decoded.slice(separator + 1) !== process.env.ADMIN_PASSWORD) return response.status(403).json({error:'Unauthorized'})
+      }
+      return response.status(200).json(await readContent())
+    }
     if (request.method !== 'PUT') return response.status(405).json({error:'Method not allowed'})
-    if (request.headers.authorization !== 'Bearer ' + process.env.ADMIN_KEY) return response.status(403).json({error:'Unauthorized'})
+    const auth = request.headers.authorization?.startsWith('Basic ') ? Buffer.from(request.headers.authorization.slice(6), 'base64').toString() : ''
+    const separator = auth.indexOf(':')
+    if (separator < 0 || auth.slice(0, separator) !== process.env.ADMIN_USER || auth.slice(separator + 1) !== process.env.ADMIN_PASSWORD) return response.status(403).json({error:'Unauthorized'})
     const body = typeof request.body === 'string' ? JSON.parse(request.body) : request.body
     if (!validShape(body)) return response.status(400).json({error:'Invalid content'})
     const upsert = await fetch(process.env.SUPABASE_URL + '/rest/v1/portfolio_content', {
